@@ -1,26 +1,87 @@
-/***********************************************************************
- * Module:  Plat.java
- * Author:  Abdoulaye Wade
- * Purpose: Defines the Class Plat
- ***********************************************************************/
+package ProjetJava;
 
-import java.util.*;
-
-/** @pdOid 514a29aa-f000-4fc0-b76f-7a5bac9b81b2 */
 public class Plat {
-   /** @pdOid b5132987-869a-4e34-be49-fc6fbc0e03c0 */
-   private int idPlat;
-   /** @pdOid 75ffbb0b-2226-42ad-aea6-41d8644ecea9 */
-   private int typePlat;
-   /** @pdOid d1442e8f-fa6e-477a-b989-fa91989839c4 */
-   private int nomPlat;
-   /** @pdOid 2095b163-cbfd-4581-86ba-76f5e0c243d6 */
-   private int prix;
-   
-   /** @pdOid d83cdfdc-603a-49ab-b0f8-ebb983157375 */
-   public int modifierPrix() {
-      // TODO: implement
-      return 0;
-   }
 
+    private int idPlat;       // Identifiant unique du plat
+    private String nomPlat;   // Nom du plat (ex : "Pizza")
+    private String typePlat;  // Type de plat (ex : "Entrée", "Plat principal", "Dessert")
+    private int prix;         // Prix du plat en FCFA
+
+    // Constructeur
+    public Plat(int idPlat, String nomPlat, String typePlat, int prix) {
+        this.idPlat = idPlat;
+        this.nomPlat = nomPlat;
+        this.typePlat = typePlat;
+        this.prix = prix;
+    }
+
+    // Getters et Setters
+    public int getIdPlat() {
+        return idPlat;
+    }
+
+    public void setIdPlat(int idPlat) {
+        this.idPlat = idPlat;
+    }
+
+    public String getNomPlat() {
+        return nomPlat;
+    }
+
+    public void setNomPlat(String nomPlat) {
+        this.nomPlat = nomPlat;
+    }
+
+    public String getTypePlat() {
+        return typePlat;
+    }
+
+    public void setTypePlat(String typePlat) {
+        this.typePlat = typePlat;
+    }
+
+    public int getPrix() {
+        return prix;
+    }
+
+    public void setPrix(int prix) {
+        this.prix = prix;
+    }
+
+    // Méthode pour modifier le prix
+    public void modifierPrix(int nouveauPrix) {
+        if (nouveauPrix > 0) {
+            this.prix = nouveauPrix;
+            System.out.println(" Prix du plat \"" + nomPlat + "\" mis à jour à " + prix + " FCFA");
+        } else {
+            System.out.println(" Le prix doit être supérieur à 0.");
+        }
+    }
+
+    // Afficher les informations du plat
+    public void afficherPlat() {
+        System.out.println("Plat #" + idPlat);
+        System.out.println("Nom : " + nomPlat);
+        System.out.println("Type : " + typePlat);
+        System.out.println("Prix : " + prix + " FCFA");
+    }
+
+    // Méthode main pour tester la classe
+    public static void main(String[] args) {
+        Plat plat1 = new Plat(1, "Pizza", "Plat principal", 4000);
+        Plat plat2 = new Plat(2, "Chawarma", "Plat rapide", 2500);
+
+        System.out.println("=== Plats disponibles ===");
+        plat1.afficherPlat();
+        System.out.println();
+        plat2.afficherPlat();
+        System.out.println();
+
+        // Modifier le prix
+        plat1.modifierPrix(4500);
+        System.out.println();
+
+        // Afficher à nouveau
+        plat1.afficherPlat();
+    }
 }

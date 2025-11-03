@@ -1,27 +1,70 @@
-/***********************************************************************
- * Module:  Ingredient.java
- * Author:  Abdoulaye Wade
- * Purpose: Defines the Class Ingredient
- ***********************************************************************/
+package ProjetJava;
 
-import java.util.*;
-
-/** @pdOid f1f8bc29-9dcf-4ba9-b56f-67ca74b4effa */
 public class Ingredient {
-   /** @pdOid 9ef9348e-ffff-43bb-bdb4-b3eb2e55dd2e */
-   private int IdIngredient
-               |NomIngredient|
-               |QuantiteStock|
-               |Unite;
-   /** @pdOid 1c32b0cf-9fc9-4928-bb05-7ba7cb14f18b */
-   private int nom;
-   /** @pdOid 3e9d3939-45ad-4f25-9c45-f26589a51e50 */
-   private int qunatite;
-   
-   /** @pdOid 8434358c-7f52-4b0f-8054-1268fc01bbeb */
-   public int mettreAjourStock() {
-      // TODO: implement
-      return 0;
-   }
 
+    // --- Attributs ---
+    private int idIngredient;
+    private String nomIngredient;
+    private double quantiteStock;
+    private String unite; // ex : "kg", "L", "pièce", etc.
+
+    // --- Constructeur ---
+    public Ingredient(int idIngredient, String nomIngredient, double quantiteStock, String unite) {
+        this.idIngredient = idIngredient;
+        this.nomIngredient = nomIngredient;
+        this.quantiteStock = quantiteStock;
+        this.unite = unite;
+    }
+
+    // --- Getters et Setters ---
+    public int getIdIngredient() {
+        return idIngredient;
+    }
+
+    public void setIdIngredient(int idIngredient) {
+        this.idIngredient = idIngredient;
+    }
+
+    public String getNomIngredient() {
+        return nomIngredient;
+    }
+
+    public void setNomIngredient(String nomIngredient) {
+        this.nomIngredient = nomIngredient;
+    }
+
+    public double getQuantiteStock() {
+        return quantiteStock;
+    }
+
+    public void setQuantiteStock(double quantiteStock) {
+        this.quantiteStock = quantiteStock;
+    }
+
+    public String getUnite() {
+        return unite;
+    }
+
+    public void setUnite(String unite) {
+        this.unite = unite;
+    }
+
+    // --- Méthode métier ---
+    /**
+     * Met à jour le stock après utilisation ou réapprovisionnement.
+     * @param variation Quantité ajoutée (positive) ou retirée (négative)
+     */
+    public void mettreAJourStock(double variation) {
+        this.quantiteStock += variation;
+        if (this.quantiteStock < 0) {
+            this.quantiteStock = 0; // empêche les stocks négatifs
+        }
+        System.out.println("📦 Nouveau stock de " + nomIngredient + " : " + quantiteStock + " " + unite);
+    }
+
+    // --- Affichage simple ---
+    public void afficherIngredient() {
+        System.out.println("ID: " + idIngredient + " | Nom: " + nomIngredient + 
+                           " | Quantité: " + quantiteStock + " " + unite);
+    }
 }

@@ -1,18 +1,43 @@
-/***********************************************************************
- * Module:  Commande.java
- * Author:  Abdoulaye Wade
- * Purpose: Defines the Class Commande
- ***********************************************************************/
+package ProjetJava;
 
 import java.util.*;
 
-/** @pdOid df88873e-cabb-40a0-8456-67f34048e77d */
 public class Commande {
-   /** @pdOid d3d8d049-d4b0-4093-8864-bd890f78671e */
-   private int idCommande;
-   /** @pdOid 680050cd-dc8d-43f5-b709-a5be9509486e */
-   private int heureCommande;
-   /** @pdOid 309f53ac-0233-4de1-8231-c1b53bfb3757 */
-   private int montant;
+    private String nomClient;
+    private Map<String, Double> plats = new LinkedHashMap<>();
+    private String etat; // En attente, En préparation, Payée
 
-}
+    public Commande(String nomClient) {
+        this.nomClient = nomClient;
+        this.etat = "En attente";
+    }
+
+    public void ajouterPlat(String plat, double prix) {
+        plats.put(plat, prix);
+    }
+
+    public double getTotal() {
+        double total = 0;
+        for (double prix : plats.values()) {
+            total += prix;
+        }
+        return total;
+    }
+
+    public void afficherCommande() {
+        System.out.println("\n=== Commande de " + nomClient + " ===");
+        for (Map.Entry<String, Double> e : plats.entrySet()) {
+            System.out.println(e.getKey() + " : " + e.getValue() + " FCFA");
+        }
+        System.out.println("Total : " + getTotal() + " FCFA");
+        System.out.println("État : " + etat);
+    }
+
+    // Getters / Setters
+    public String getNomClient() { return nomClient; }
+    public String getEtat() { return etat; }
+    public void setEtat() {
+    	this.etat = etat ;
+    }
+    }
+    

@@ -1,20 +1,60 @@
-/***********************************************************************
- * Module:  Paiement.java
- * Author:  Abdoulaye Wade
- * Purpose: Defines the Class Paiement
- ***********************************************************************/
+package ProjetJava;
 
-import java.util.*;
+import java.util.Date;
+import java.text.SimpleDateFormat;
 
-/** @pdOid 59c3904d-4749-4d56-b433-9e31bb44ad64 */
 public class Paiement {
-   /** @pdOid d18d0ca9-f8b6-44b5-80aa-70f791ee7ece */
-   private int idPaiement;
-   /** @pdOid f7f60e49-7c86-43a2-86cc-a698fa89497a */
-   private int montant;
-   /** @pdOid 87836153-9dd8-4ad5-a837-bdfbb788b307 */
-   private Date datePaiement;
-   /** @pdOid c842e5bc-9380-49ca-90dc-c78367289278 */
-   private String modePaiement;
+    private int idPaiement;
+    private double montant;
+    private Date datePaiement;
+    private String modePaiement;
 
+    // --- Constructeur ---
+    public Paiement(int idPaiement, double montant, String modePaiement) {
+        this.idPaiement = idPaiement;
+        this.montant = montant;
+        this.modePaiement = modePaiement;
+        this.datePaiement = new Date(); // date actuelle
+    }
+
+    // --- Méthode pour afficher les infos du paiement ---
+    public void afficherPaiement() {
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm");
+        System.out.println("=== Détails du paiement ===");
+        System.out.println("ID Paiement : " + idPaiement);
+        System.out.println("Montant payé : " + montant + " €");
+        System.out.println("Mode de paiement : " + modePaiement);
+        System.out.println("Date du paiement : " + sdf.format(datePaiement));
+    }
+
+    // --- Méthode pour modifier le mode de paiement ---
+    public void changerModePaiement(String nouveauMode) {
+        this.modePaiement = nouveauMode;
+        System.out.println("✅ Mode de paiement mis à jour : " + nouveauMode);
+    }
+
+    // --- Getters et setters ---
+    public int getIdPaiement() {
+        return idPaiement;
+    }
+
+    public double getMontant() {
+        return montant;
+    }
+
+    public void setMontant(double montant) {
+        this.montant = montant;
+    }
+
+    public Date getDatePaiement() {
+        return datePaiement;
+    }
+
+    public String getModePaiement() {
+        return modePaiement;
+    }
+
+    public void setModePaiement(String modePaiement) {
+        this.modePaiement = modePaiement;
+    }
 }
